@@ -18,7 +18,7 @@ export const COUNTRY_NAMES: Record<string, Record<Lang, string>> = {
   Japan: { da: 'Japan', en: 'Japan' },
   Italy: { da: 'Italien', en: 'Italy' },
   China: { da: 'Kina', en: 'China' },
-  Egypt: { da: 'Egypten', en: 'Egypt' },
+  
 }
 
 export function countryLabel(country: string, lang: Lang): string {

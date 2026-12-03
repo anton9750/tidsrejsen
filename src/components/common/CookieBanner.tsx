@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import styled from 'styled-components'
-import { Link } from 'react-router-dom'
-import { readString, writeString } from '../../lib/storage'
-import { useT } from '../../hooks/useT'
+import { useState } from 'react';
+import styled from 'styled-components';
+import { Link } from 'react-router-dom';
+import { readString, writeString } from '../../lib/storage';
+import { useT } from '../../hooks/useT';
 
-const CONSENT_KEY = 'tidsrejsen-cookie-consent'
+const CONSENT_KEY = 'tidsrejsen-cookie-consent';
 
 const Banner = styled.aside`
   position: fixed;
@@ -22,21 +22,21 @@ const Banner = styled.aside`
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
   font-size: 0.9rem;
-`
+`;
 
 const Text = styled.p`
   margin: 0;
   flex: 1 1 320px;
   color: ${({ theme }) => theme.colors.text};
   line-height: 1.5;
-`
+`;
 
 const Actions = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing(3)};
   flex-wrap: wrap;
-`
+`;
 
 const AcceptButton = styled.button`
   padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(5)};
@@ -47,15 +47,15 @@ const AcceptButton = styled.button`
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-`
+`;
 
 /** Only strictly necessary storage is used, so the banner is informational and records that it was seen. */
 export function CookieBanner() {
-  const t = useT()
-  const [visible, setVisible] = useState(() => readString(CONSENT_KEY) === null)
+  const t = useT();
+  const [visible, setVisible] = useState(() => readString(CONSENT_KEY) === null);
 
   if (!visible) {
-    return null
+    return null;
   }
 
   return (
@@ -66,13 +66,13 @@ export function CookieBanner() {
         <AcceptButton
           type="button"
           onClick={() => {
-            writeString(CONSENT_KEY, 'seen')
-            setVisible(false)
+            writeString(CONSENT_KEY, 'seen');
+            setVisible(false);
           }}
         >
           {t('cookie_accept')}
         </AcceptButton>
       </Actions>
     </Banner>
-  )
+  );
 }

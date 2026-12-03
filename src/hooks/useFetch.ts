@@ -1,55 +1,55 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 
 interface UseFetchResult<T> {
-  data: T | null
-  loading: boolean
-  error: string | null
+  data: T | null;
+  loading: boolean;
+  error: string | null;
 }
 
 export function useFetch<T>(url: string): UseFetchResult<T> {
-  const [data, setData] = useState<T | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!url) {
-      setData(null)
-      setLoading(false)
-      setError(null)
-      return
+      setData(null);
+      setLoading(false);
+      setError(null);
+      return;
     }
 
-    let cancelled = false
-    setLoading(true)
-    setError(null)
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
 
     fetch(url)
-      .then((response) => {
+      .then(response => {
         if (!response.ok) {
-          throw new Error(`Status ${response.status}`)
+          throw new Error(`Status ${response.status}`);
         }
-        return response.json()
+        return response.json();
       })
       .then((json: T) => {
         if (!cancelled) {
-          setData(json)
+          setData(json);
         }
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Ukendt fejl')
+          setError(err instanceof Error ? err.message : 'Ukendt fejl');
         }
       })
       .finally(() => {
         if (!cancelled) {
-          setLoading(false)
+          setLoading(false);
         }
-      })
+      });
 
     return () => {
-      cancelled = true
-    }
-  }, [url])
+      cancelled = true;
+    };
+  }, [url]);
 
-  return { data, loading, error }
+  return { data, loading, error };
 }

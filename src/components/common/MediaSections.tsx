@@ -1,19 +1,19 @@
-import styled from 'styled-components'
-import { useT } from '../../hooks/useT'
-import { useTopicMedia } from '../../hooks/useTopicMedia'
+import styled from 'styled-components';
+import { useT } from '../../hooks/useT';
+import { useTopicMedia } from '../../hooks/useTopicMedia';
 
 const Section = styled.section`
   margin-top: ${({ theme }) => theme.spacing(10)};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   padding-top: ${({ theme }) => theme.spacing(6)};
-`
+`;
 
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: ${({ theme }) => theme.spacing(4)};
   margin-bottom: ${({ theme }) => theme.spacing(4)};
-`
+`;
 
 const Card = styled.a`
   display: flex;
@@ -26,7 +26,7 @@ const Card = styled.a`
   &:hover {
     text-decoration: underline;
   }
-`
+`;
 
 const Thumb = styled.img`
   width: 100%;
@@ -35,37 +35,37 @@ const Thumb = styled.img`
   border-radius: ${({ theme }) => theme.radii.md};
   border: 1px solid ${({ theme }) => theme.colors.border};
   background: ${({ theme }) => theme.colors.surface};
-`
+`;
 
 const Caption = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
   line-height: 1.4;
-`
+`;
 
 const SourceNote = styled.p`
   font-size: 0.8rem;
   color: ${({ theme }) => theme.colors.textMuted};
   margin: 0;
-`
+`;
 
 const Heading = styled.h2`
   margin-top: 0;
-`
+`;
 
 /**
  * Gallery, museum objects and books for one English search term.
  * Each source is labelled so the user can see where the material comes from.
  */
 export function MediaSections({ term }: { term: string | null }) {
-  const t = useT()
-  const { images, objects, books, loading } = useTopicMedia(term)
+  const t = useT();
+  const { images, objects, books, loading } = useTopicMedia(term);
 
   if (loading) {
     return (
       <Section>
         <p>{t('media_loading')}</p>
       </Section>
-    )
+    );
   }
 
   return (
@@ -77,8 +77,13 @@ export function MediaSections({ term }: { term: string | null }) {
         ) : (
           <>
             <Grid>
-              {images.map((image) => (
-                <Card key={image.thumbUrl} href={image.pageUrl} target="_blank" rel="noopener noreferrer">
+              {images.map(image => (
+                <Card
+                  key={image.thumbUrl}
+                  href={image.pageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Thumb src={image.thumbUrl} alt={image.caption} loading="lazy" />
                   <Caption>{image.caption}</Caption>
                 </Card>
@@ -96,7 +101,7 @@ export function MediaSections({ term }: { term: string | null }) {
         ) : (
           <>
             <Grid>
-              {objects.map((object) => (
+              {objects.map(object => (
                 <Card key={object.id} href={object.url} target="_blank" rel="noopener noreferrer">
                   <Thumb src={object.imageUrl} alt={object.title} loading="lazy" />
                   <Caption>
@@ -123,7 +128,7 @@ export function MediaSections({ term }: { term: string | null }) {
         ) : (
           <>
             <Grid>
-              {books.map((book) => (
+              {books.map(book => (
                 <Card key={book.key} href={book.url} target="_blank" rel="noopener noreferrer">
                   {book.coverUrl ? (
                     <Thumb src={book.coverUrl} alt={book.title} loading="lazy" />
@@ -153,5 +158,5 @@ export function MediaSections({ term }: { term: string | null }) {
         )}
       </Section>
     </>
-  )
+  );
 }

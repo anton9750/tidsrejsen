@@ -1,4 +1,4 @@
-import type { Lang } from '../types/content'
+import type { Lang } from '../types/content';
 
 /** Danish and English display names for countries used in curated events. Keys are English names. */
 export const COUNTRY_NAMES: Record<string, Record<Lang, string>> = {
@@ -18,9 +18,8 @@ export const COUNTRY_NAMES: Record<string, Record<Lang, string>> = {
   Japan: { da: 'Japan', en: 'Japan' },
   Italy: { da: 'Italien', en: 'Italy' },
   China: { da: 'Kina', en: 'China' },
-  
-}
+};
 
 export function countryLabel(country: string, lang: Lang): string {
-  return COUNTRY_NAMES[country]?.[lang] ?? country
+  return COUNTRY_NAMES[country]?.[lang] ?? country;
 }

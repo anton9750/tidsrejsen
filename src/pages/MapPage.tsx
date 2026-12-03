@@ -1,16 +1,22 @@
-import { useState } from 'react'
-import styled from 'styled-components'
-import { Link, useSearchParams } from 'react-router-dom'
-import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents } from 'react-leaflet'
-import { FilterBar } from '../components/common/FilterBar'
-import { CURATED_EVENTS } from '../data/events'
-import { uniqueCountries, filterEvents, filtersToParams, parseFilters, type TimelineFilters } from '../utils/filters'
-import { eventPath, countryPath } from '../utils/links'
-import { formatYear } from '../utils/format'
-import { useCountryHistory } from '../hooks/useCountryHistory'
-import { useSettings } from '../hooks/useSettings'
-import { useT } from '../hooks/useT'
-import type { LatLng } from '../types/content'
+import { useState } from 'react';
+import styled from 'styled-components';
+import { Link, useSearchParams } from 'react-router-dom';
+import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents } from 'react-leaflet';
+import { FilterBar } from '../components/common/FilterBar';
+import { CURATED_EVENTS } from '../data/events';
+import {
+  uniqueCountries,
+  filterEvents,
+  filtersToParams,
+  parseFilters,
+  type TimelineFilters,
+} from '../utils/filters';
+import { eventPath, countryPath } from '../utils/links';
+import { formatYear } from '../utils/format';
+import { useCountryHistory } from '../hooks/useCountryHistory';
+import { useSettings } from '../hooks/useSettings';
+import { useT } from '../hooks/useT';
+import type { LatLng } from '../types/content';
 
 const MapFrame = styled.div`
   height: 540px;
@@ -22,7 +28,7 @@ const MapFrame = styled.div`
   @media (max-width: 640px) {
     height: 420px;
   }
-`
+`;
 
 const InfoPanel = styled.div`
   margin: ${({ theme }) => theme.spacing(6)} 0 0;
@@ -36,16 +42,16 @@ const InfoPanel = styled.div`
     color: ${({ theme }) => theme.colors.textMuted};
     line-height: 1.6;
   }
-`
+`;
 
 const Coords = styled.span`
   font-size: 0.8rem;
   color: ${({ theme }) => theme.colors.textMuted};
-`
+`;
 
 const PopupLink = styled(Link)`
   font-weight: 600;
-`
+`;
 
 const TOPIC_COLORS: Record<string, string> = {
   politik: '#2b4c7e',
@@ -53,31 +59,31 @@ const TOPIC_COLORS: Record<string, string> = {
   videnskab: '#16a085',
   opdagelse: '#d68910',
   kultur: '#8e44ad',
-}
+};
 
 function ClickHandler({ onPick }: { onPick: (point: LatLng) => void }) {
   useMapEvents({
     click(event) {
-      onPick({ lat: event.latlng.lat, lng: event.latlng.lng })
+      onPick({ lat: event.latlng.lat, lng: event.latlng.lng });
     },
-  })
-  return null
+  });
+  return null;
 }
 
-const COUNTRIES = uniqueCountries(CURATED_EVENTS)
+const COUNTRIES = uniqueCountries(CURATED_EVENTS);
 
 export function MapPage() {
-  const t = useT()
-  const { lang } = useSettings()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [point, setPoint] = useState<LatLng | null>(null)
-  const { country, summary, loading, error } = useCountryHistory(point)
+  const t = useT();
+  const { lang } = useSettings();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [point, setPoint] = useState<LatLng | null>(null);
+  const { country, summary, loading, error } = useCountryHistory(point);
 
-  const filters = parseFilters(searchParams)
-  const events = filterEvents(CURATED_EVENTS, filters)
+  const filters = parseFilters(searchParams);
+  const events = filterEvents(CURATED_EVENTS, filters);
 
   function updateFilters(next: TimelineFilters) {
-    setSearchParams(filtersToParams(next), { replace: true })
+    setSearchParams(filtersToParams(next), { replace: true });
   }
 
   return (
@@ -88,14 +94,20 @@ export function MapPage() {
       <FilterBar filters={filters} countries={COUNTRIES} onChange={updateFilters} />
 
       <MapFrame>
-        <MapContainer center={[25, 10]} zoom={2} minZoom={2} worldCopyJump style={{ height: '100%', width: '100%' }}>
+        <MapContainer
+          center={[25, 10]}
+          zoom={2}
+          minZoom={2}
+          worldCopyJump
+          style={{ height: '100%', width: '100%' }}
+        >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragydere'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           <ClickHandler onPick={setPoint} />
 
-          {events.map((event) => (
+          {events.map(event => (
             <CircleMarker
               key={event.id}
               center={[event.lat, event.lng]}
@@ -145,5 +157,5 @@ export function MapPage() {
         </InfoPanel>
       )}
     </section>
-  )
+  );
 }

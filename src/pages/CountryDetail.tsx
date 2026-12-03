@@ -1,13 +1,13 @@
-import { Link, useParams } from 'react-router-dom'
-import styled from 'styled-components'
-import { MediaSections } from '../components/common/MediaSections'
-import { Skeleton } from '../components/common/Skeleton'
-import { CURATED_EVENTS } from '../data/events'
-import { useCountry } from '../hooks/useCountry'
-import { useSettings } from '../hooks/useSettings'
-import { useT } from '../hooks/useT'
-import { eventPath } from '../utils/links'
-import { formatYear } from '../utils/format'
+import { Link, useParams } from 'react-router-dom';
+import styled from 'styled-components';
+import { MediaSections } from '../components/common/MediaSections';
+import { Skeleton } from '../components/common/Skeleton';
+import { CURATED_EVENTS } from '../data/events';
+import { useCountry } from '../hooks/useCountry';
+import { useSettings } from '../hooks/useSettings';
+import { useT } from '../hooks/useT';
+import { eventPath } from '../utils/links';
+import { formatYear } from '../utils/format';
 
 const Flag = styled.img`
   display: block;
@@ -18,7 +18,7 @@ const Flag = styled.img`
   border-radius: ${({ theme }) => theme.radii.sm};
   border: 1px solid ${({ theme }) => theme.colors.border};
   margin: ${({ theme }) => theme.spacing(4)} 0;
-`
+`;
 
 const Facts = styled.dl`
   display: flex;
@@ -37,31 +37,31 @@ const Facts = styled.dl`
     margin: 0;
     font-weight: 600;
   }
-`
+`;
 
 const Extract = styled.p`
   max-width: 70ch;
   line-height: 1.7;
   color: ${({ theme }) => theme.colors.text};
-`
+`;
 
 const EventList = styled.ul`
   padding-left: ${({ theme }) => theme.spacing(5)};
   line-height: 1.8;
-`
+`;
 
 export function CountryDetail() {
-  const { name = '' } = useParams()
-  const t = useT()
-  const { lang } = useSettings()
-  const { country, summary, history, notFound, loading, error } = useCountry(name, lang)
+  const { name = '' } = useParams();
+  const t = useT();
+  const { lang } = useSettings();
+  const { country, summary, history, notFound, loading, error } = useCountry(name, lang);
 
   if (loading) {
     return (
       <section>
         <Skeleton $height="260px" />
       </section>
-    )
+    );
   }
 
   if (notFound) {
@@ -70,7 +70,7 @@ export function CountryDetail() {
         <h1>{name}</h1>
         <p>{t('country_not_found')}</p>
       </section>
-    )
+    );
   }
 
   if (error || !country) {
@@ -79,18 +79,20 @@ export function CountryDetail() {
         <h1>{name}</h1>
         <p>{t('error_fetch')}</p>
       </section>
-    )
+    );
   }
 
-  const displayName = lang === 'da' && country.danishName ? country.danishName : country.name
-  const numberLocale = lang === 'da' ? 'da-DK' : 'en-GB'
-  const eventsHere = CURATED_EVENTS.filter((event) => event.country === name)
+  const displayName = lang === 'da' && country.danishName ? country.danishName : country.name;
+  const numberLocale = lang === 'da' ? 'da-DK' : 'en-GB';
+  const eventsHere = CURATED_EVENTS.filter(event => event.country === name);
 
   return (
     <article>
       <h1>{displayName}</h1>
 
-      {country.flagUrl && <Flag src={country.flagUrl} alt={t('country_flag_alt', { name: displayName })} />}
+      {country.flagUrl && (
+        <Flag src={country.flagUrl} alt={t('country_flag_alt', { name: displayName })} />
+      )}
 
       <Facts>
         {country.capital && (
@@ -121,9 +123,10 @@ export function CountryDetail() {
         <>
           <h2>{t('country_events')}</h2>
           <EventList>
-            {eventsHere.map((event) => (
+            {eventsHere.map(event => (
               <li key={event.id}>
-                {formatYear(event.year, t)}: <Link to={eventPath(lang, event.title[lang])}>{event.title[lang]}</Link>
+                {formatYear(event.year, t)}:{' '}
+                <Link to={eventPath(lang, event.title[lang])}>{event.title[lang]}</Link>
               </li>
             ))}
           </EventList>
@@ -132,5 +135,5 @@ export function CountryDetail() {
 
       <MediaSections term={country.name} />
     </article>
-  )
+  );
 }

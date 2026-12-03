@@ -1,14 +1,14 @@
-import { useState } from 'react'
-import styled from 'styled-components'
-import { useAuth } from '../hooks/useAuth'
-import { useT } from '../hooks/useT'
+import { useState } from 'react';
+import styled from 'styled-components';
+import { useAuth } from '../hooks/useAuth';
+import { useT } from '../hooks/useT';
 
 const LoginSection = styled.section`
   display: flex;
   justify-content: center;
   align-items: center;
   padding: ${({ theme }) => theme.spacing(10)} 0;
-`
+`;
 
 const LoginCard = styled.div`
   width: 100%;
@@ -18,14 +18,14 @@ const LoginCard = styled.div`
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.lg};
   text-align: center;
-`
+`;
 
 const Description = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
   font-size: 14px;
   line-height: 1.6;
   margin-bottom: 28px;
-`
+`;
 
 const Button = styled.button`
   width: 100%;
@@ -46,41 +46,41 @@ const Button = styled.button`
     opacity: 0.6;
     cursor: not-allowed;
   }
-`
+`;
 
 const GoogleMark = styled.span`
   font-weight: bold;
   font-size: 18px;
   color: #4285f4;
-`
+`;
 
 const ErrorText = styled.p`
   color: ${({ theme }) => theme.colors.accent};
   font-size: 0.9rem;
-`
+`;
 
 export function Login() {
-  const t = useT()
-  const { user, loading, configured, signInWithGoogle, signOut } = useAuth()
-  const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
+  const t = useT();
+  const { user, loading, configured, signInWithGoogle, signOut } = useAuth();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   async function handleSignIn() {
-    setBusy(true)
-    setError(null)
-    const message = await signInWithGoogle()
+    setBusy(true);
+    setError(null);
+    const message = await signInWithGoogle();
     // On success the browser leaves the page, so we only get here on failure
     if (message) {
-      setError(t('login_failed'))
-      setBusy(false)
+      setError(t('login_failed'));
+      setBusy(false);
     }
   }
 
   async function handleSignOut() {
-    setBusy(true)
-    const message = await signOut()
-    setBusy(false)
-    if (message) setError(t('login_failed'))
+    setBusy(true);
+    const message = await signOut();
+    setBusy(false);
+    if (message) setError(t('login_failed'));
   }
 
   return (
@@ -114,5 +114,5 @@ export function Login() {
         {error && <ErrorText role="alert">{error}</ErrorText>}
       </LoginCard>
     </LoginSection>
-  )
+  );
 }

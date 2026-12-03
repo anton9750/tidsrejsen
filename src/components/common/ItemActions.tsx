@@ -1,10 +1,10 @@
-import styled from 'styled-components'
-import { useT } from '../../hooks/useT'
-import { useUserData } from '../../hooks/useUserData'
-import type { ItemRef } from '../../types/content'
-import { AddToCollection } from './AddToCollection'
-import { RatingStars } from './RatingStars'
-import { ShareButton } from './ShareButton'
+import styled from 'styled-components';
+import { useT } from '../../hooks/useT';
+import { useUserData } from '../../hooks/useUserData';
+import type { ItemRef } from '../../types/content';
+import { AddToCollection } from './AddToCollection';
+import { RatingStars } from './RatingStars';
+import { ShareButton } from './ShareButton';
 
 const Panel = styled.section`
   display: flex;
@@ -15,14 +15,14 @@ const Panel = styled.section`
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.lg};
-`
+`;
 
 const Row = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: ${({ theme }) => theme.spacing(3)};
-`
+`;
 
 const FavoriteToggle = styled.button<{ $active: boolean }>`
   padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
@@ -33,19 +33,19 @@ const FavoriteToggle = styled.button<{ $active: boolean }>`
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-`
+`;
 
 const Label = styled.span`
   font-weight: 600;
   font-size: 0.9rem;
   color: ${({ theme }) => theme.colors.textMuted};
-`
+`;
 
 /** Favourite, rating, add-to-collection and share for one event or person. */
 export function ItemActions({ item }: { item: ItemRef }) {
-  const t = useT()
-  const { isFavorite, toggleFavorite, getRating, rate } = useUserData()
-  const favorite = isFavorite(item)
+  const t = useT();
+  const { isFavorite, toggleFavorite, getRating, rate } = useUserData();
+  const favorite = isFavorite(item);
 
   return (
     <Panel aria-label={t('rating_title')}>
@@ -62,11 +62,11 @@ export function ItemActions({ item }: { item: ItemRef }) {
       </Row>
       <Row>
         <Label>{t('rating_title')}</Label>
-        <RatingStars value={getRating(item)} onRate={(value) => rate(item, value)} />
+        <RatingStars value={getRating(item)} onRate={value => rate(item, value)} />
       </Row>
       <Row>
         <AddToCollection item={item} />
       </Row>
     </Panel>
-  )
+  );
 }

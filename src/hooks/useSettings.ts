@@ -1,10 +1,10 @@
-import { useContext } from 'react'
-import { SettingsContext } from '../context/SettingsContext'
+import { useContext } from 'react';
+import { SettingsContext } from '../context/SettingsContext';
 
 export function useSettings() {
-  const ctx = useContext(SettingsContext)
+  const ctx = useContext(SettingsContext);
   if (!ctx) {
-    throw new Error('useSettings must be used within a SettingsProvider')
+    throw new Error('useSettings must be used within a SettingsProvider');
   }
-  return ctx
+  return ctx;
 }

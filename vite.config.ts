@@ -1,10 +1,10 @@
-import react from '@vitejs/plugin-react'
-import { VitePWA } from 'vite-plugin-pwa'
-import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig } from 'vite';
 
 // GitHub Pages serves the app from a sub-path, Netlify from the root.
 // Netlify sets BASE_PATH=/ in netlify.toml.
-const base = process.env.BASE_PATH ?? '/aflevering-praktik-2026/'
+const base = process.env.BASE_PATH ?? '/aflevering-praktik-2026/';
 
 export default defineConfig({
   base,
@@ -29,7 +29,8 @@ export default defineConfig({
           },
           {
             // Images from Wikipedia, Commons and Open Library covers
-            urlPattern: /^https:\/\/(upload\.wikimedia\.org|covers\.openlibrary\.org|images\.metmuseum\.org)\//,
+            urlPattern:
+              /^https:\/\/(upload\.wikimedia\.org|covers\.openlibrary\.org|images\.metmuseum\.org)\//,
             handler: 'CacheFirst',
             options: {
               cacheName: 'media-images',
@@ -42,4 +43,4 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
-})
+});

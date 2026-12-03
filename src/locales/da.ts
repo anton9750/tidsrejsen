@@ -15,7 +15,8 @@ export const da = {
   lang_label: 'Sprog',
   footer_privacy: 'Privatlivspolitik',
   footer_copyright: '© {year} Tidsrejsen',
-  cookie_text: 'Vi bruger kun nødvendig lagring i din browser, til tema, sprog, favoritter og ratings. Der bruges ingen marketing- eller tracking-cookies.',
+  cookie_text:
+    'Vi bruger kun nødvendig lagring i din browser, til tema, sprog, favoritter og ratings. Der bruges ingen marketing- eller tracking-cookies.',
   cookie_accept: 'Forstået',
   cookie_privacy_link: 'Læs privatlivspolitikken',
 
@@ -26,7 +27,8 @@ export const da = {
   not_found_title: 'Siden findes ikke',
   not_found_back: 'Gå til forsiden',
 
-  home_tagline: 'Udforsk historien på en tidslinje og et kort. Hver side samler tekst, billeder og fakta fra åbne kilder som Wikipedia, The Met Museum og Open Library.',
+  home_tagline:
+    'Udforsk historien på en tidslinje og et kort. Hver side samler tekst, billeder og fakta fra åbne kilder som Wikipedia, The Met Museum og Open Library.',
   home_start_timeline: 'Start på tidslinjen',
   home_explore_map: 'Udforsk kortet',
   home_on_this_day: 'På denne dag',
@@ -67,7 +69,8 @@ export const da = {
   history_english_note: 'Tekst fra History API er på engelsk.',
 
   map_title: 'Kort',
-  map_intro: 'Historiske begivenheder på kortet. Klik på en markør for at læse mere, eller klik et sted for at se historien bag landet.',
+  map_intro:
+    'Historiske begivenheder på kortet. Klik på en markør for at læse mere, eller klik et sted for at se historien bag landet.',
   map_history_loading: 'Henter historie...',
   map_history_error: 'Kunne ikke finde historiske data for dette sted.',
   map_clicked: 'Klikket punkt',
@@ -112,14 +115,16 @@ export const da = {
   country_flag_alt: 'Flag: {name}',
 
   search_title: 'Søg',
-  search_intro: 'Søg efter begivenheder, personer eller emner. Forslagene kommer direkte fra Wikipedia.',
+  search_intro:
+    'Søg efter begivenheder, personer eller emner. Forslagene kommer direkte fra Wikipedia.',
   search_placeholder: 'Søg, fx "anden"...',
   search_error: 'Kunne ikke finde noget om "{title}".',
   search_nearby_title: 'Historie nær mig',
   search_nearby_intro: 'Find historiske steder og begivenheder inden for 10 km fra din placering.',
   search_nearby_button: 'Brug min placering',
   search_nearby_loading: 'Finder din placering...',
-  search_nearby_error: 'Vi kunne ikke hente din placering. Tjek browserens tilladelser og prøv igen.',
+  search_nearby_error:
+    'Vi kunne ikke hente din placering. Tjek browserens tilladelser og prøv igen.',
   search_nearby_empty: 'Ingen historiske artikler fundet inden for 10 km.',
   search_distance: '{km} km væk',
 
@@ -151,7 +156,8 @@ export const da = {
   quiz_wrong: 'Forkert, det var {name}.',
 
   collections_title: 'Samlinger',
-  collections_intro: 'Opret dine egne samlinger af begivenheder. Føj begivenheder til fra deres sider.',
+  collections_intro:
+    'Opret dine egne samlinger af begivenheder. Føj begivenheder til fra deres sider.',
   collections_new: 'Ny samling',
   collections_name: 'Navn',
   collections_description: 'Beskrivelse (valgfri)',
@@ -176,12 +182,14 @@ export const da = {
   favorites_ratings_empty: 'Du har ikke bedømt noget endnu.',
 
   login_title: 'Log ind',
-  login_text: 'Log ind med Google for at gemme favoritter, ratings og samlinger på tværs af enheder.',
+  login_text:
+    'Log ind med Google for at gemme favoritter, ratings og samlinger på tværs af enheder.',
   login_google: 'Fortsæt med Google',
   login_signed_in_as: 'Logget ind som {email}',
   login_sign_out: 'Log ud',
-  login_not_configured: 'Login er ikke sat op i denne version. Sæt VITE_SUPABASE_URL og VITE_SUPABASE_ANON_KEY (se README).',
+  login_not_configured:
+    'Login er ikke sat op i denne version. Sæt VITE_SUPABASE_URL og VITE_SUPABASE_ANON_KEY (se README).',
   login_failed: 'Login mislykkedes. Prøv igen.',
-} as const
+} as const;
 
-export type TranslationKey = keyof typeof da
+export type TranslationKey = keyof typeof da;

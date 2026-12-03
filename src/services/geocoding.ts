@@ -7,11 +7,11 @@ export async function reverseGeocodeCountry(lat: number, lng: number): Promise<s
     zoom: '3',
     addressdetails: '1',
     'accept-language': 'en',
-  })
-  const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`)
+  });
+  const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`);
   if (!response.ok) {
-    return null
+    return null;
   }
-  const data = await response.json()
-  return data.address?.country ?? null
+  const data = await response.json();
+  return data.address?.country ?? null;
 }

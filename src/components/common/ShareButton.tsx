@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import styled from 'styled-components'
-import { useT } from '../../hooks/useT'
+import { useState } from 'react';
+import styled from 'styled-components';
+import { useT } from '../../hooks/useT';
 
 const Button = styled.button`
   padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
@@ -10,25 +10,25 @@ const Button = styled.button`
   color: ${({ theme }) => theme.colors.text};
   font: inherit;
   cursor: pointer;
-`
+`;
 
 const Message = styled.span`
   font-size: 0.85rem;
   color: ${({ theme }) => theme.colors.textMuted};
   margin-left: ${({ theme }) => theme.spacing(2)};
-`
+`;
 
 /** Copies the current address. For filtered views, the filters live in the URL, so the copied link keeps them. */
 export function ShareButton() {
-  const t = useT()
-  const [message, setMessage] = useState<string | null>(null)
+  const t = useT();
+  const [message, setMessage] = useState<string | null>(null);
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href)
-      setMessage(t('share_copied'))
+      await navigator.clipboard.writeText(window.location.href);
+      setMessage(t('share_copied'));
     } catch {
-      setMessage(t('share_failed'))
+      setMessage(t('share_failed'));
     }
   }
 
@@ -39,5 +39,5 @@ export function ShareButton() {
       </Button>
       {message && <Message role="status">{message}</Message>}
     </>
-  )
+  );
 }

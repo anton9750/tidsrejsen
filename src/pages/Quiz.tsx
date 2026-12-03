@@ -1,36 +1,42 @@
-import { useState, type FormEvent } from 'react'
-import styled from 'styled-components'
-import { usePictureQuizQuestion } from '../hooks/usePictureQuizQuestion'
-import { useSettings } from '../hooks/useSettings'
-import { useT } from '../hooks/useT'
-import { calculatePoints } from '../utils/scoring'
-import type { Lang } from '../types/content'
+import { useState, type FormEvent } from 'react';
+import styled from 'styled-components';
+import { usePictureQuizQuestion } from '../hooks/usePictureQuizQuestion';
+import { useSettings } from '../hooks/useSettings';
+import { useT } from '../hooks/useT';
+import { calculatePoints } from '../utils/scoring';
+import type { Lang } from '../types/content';
 
 interface Question {
-  event: Record<Lang, string>
-  year: number
+  event: Record<Lang, string>;
+  year: number;
 }
 
 const QUESTIONS: Question[] = [
-  { event: { da: 'Danmark fik sin første grundlov', en: 'Denmark got its first constitution' }, year: 1849 },
+  {
+    event: { da: 'Danmark fik sin første grundlov', en: 'Denmark got its first constitution' },
+    year: 1849,
+  },
   { event: { da: 'Berlinmuren faldt', en: 'The Berlin Wall fell' }, year: 1989 },
-  { event: { da: 'Den Franske Revolution begyndte', en: 'The French Revolution began' }, year: 1789 },
+  {
+    event: { da: 'Den Franske Revolution begyndte', en: 'The French Revolution began' },
+    year: 1789,
+  },
   { event: { da: 'Columbus nåede Amerika', en: 'Columbus reached the Americas' }, year: 1492 },
   { event: { da: 'Anden Verdenskrig sluttede', en: 'World War II ended' }, year: 1945 },
   { event: { da: 'Mennesket landede på Månen', en: 'Humans landed on the Moon' }, year: 1969 },
   { event: { da: 'Romerriget faldt i vest', en: 'The Western Roman Empire fell' }, year: 476 },
   { event: { da: 'Danmark blev medlem af EF', en: 'Denmark joined the EEC' }, year: 1973 },
-]
+];
 
-const PICTURE_QUIZ_ROUNDS = 10
-const POINTS_PER_CORRECT_PICTURE = 10
+const PICTURE_QUIZ_ROUNDS = 10;
+const POINTS_PER_CORRECT_PICTURE = 10;
 
 const ModeSelector = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.spacing(3)};
   margin-bottom: ${({ theme }) => theme.spacing(6)};
   flex-wrap: wrap;
-`
+`;
 
 const ModeButton = styled.button<{ $active: boolean }>`
   padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(5)};
@@ -41,14 +47,14 @@ const ModeButton = styled.button<{ $active: boolean }>`
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-`
+`;
 
 const Form = styled.form`
   display: flex;
   gap: ${({ theme }) => theme.spacing(3)};
   align-items: center;
   margin: ${({ theme }) => theme.spacing(6)} 0;
-`
+`;
 
 const YearInput = styled.input`
   width: 120px;
@@ -59,7 +65,7 @@ const YearInput = styled.input`
   border: 1px solid ${({ theme }) => theme.colors.border};
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
-`
+`;
 
 const SubmitButton = styled.button`
   padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(6)};
@@ -70,7 +76,7 @@ const SubmitButton = styled.button`
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-`
+`;
 
 const ResultBox = styled.div`
   padding: ${({ theme }) => theme.spacing(5)};
@@ -78,12 +84,12 @@ const ResultBox = styled.div`
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.lg};
   margin-bottom: ${({ theme }) => theme.spacing(6)};
-`
+`;
 
 const ScoreLine = styled.p`
   font-weight: 600;
   font-size: 1.1rem;
-`
+`;
 
 const PersonImage = styled.img`
   display: block;
@@ -93,14 +99,14 @@ const PersonImage = styled.img`
   border: 1px solid ${({ theme }) => theme.colors.border};
   margin: ${({ theme }) => theme.spacing(5)} 0;
   object-fit: cover;
-`
+`;
 
 const OptionsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(160px, 1fr));
   gap: ${({ theme }) => theme.spacing(3)};
   max-width: 500px;
-`
+`;
 
 const OptionButton = styled.button<{ $state?: 'correct' | 'wrong' }>`
   padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
@@ -113,41 +119,41 @@ const OptionButton = styled.button<{ $state?: 'correct' | 'wrong' }>`
   font-weight: 600;
   cursor: pointer;
   text-align: left;
-`
+`;
 
 function YearQuiz() {
-  const t = useT()
-  const { lang } = useSettings()
-  const [round, setRound] = useState(0)
-  const [guessInput, setGuessInput] = useState('')
-  const [lastPoints, setLastPoints] = useState<number | null>(null)
-  const [totalScore, setTotalScore] = useState(0)
+  const t = useT();
+  const { lang } = useSettings();
+  const [round, setRound] = useState(0);
+  const [guessInput, setGuessInput] = useState('');
+  const [lastPoints, setLastPoints] = useState<number | null>(null);
+  const [totalScore, setTotalScore] = useState(0);
 
-  const isGameOver = round >= QUESTIONS.length
-  const currentQuestion = QUESTIONS[round]
+  const isGameOver = round >= QUESTIONS.length;
+  const currentQuestion = QUESTIONS[round];
 
   function handleSubmit(event: FormEvent) {
-    event.preventDefault()
-    const guess = Number(guessInput)
+    event.preventDefault();
+    const guess = Number(guessInput);
     if (guessInput.trim() === '' || Number.isNaN(guess)) {
-      return
+      return;
     }
-    const points = calculatePoints(guess, currentQuestion.year)
-    setTotalScore(totalScore + points)
-    setLastPoints(points)
+    const points = calculatePoints(guess, currentQuestion.year);
+    setTotalScore(totalScore + points);
+    setLastPoints(points);
   }
 
   function handleNextRound() {
-    setRound(round + 1)
-    setGuessInput('')
-    setLastPoints(null)
+    setRound(round + 1);
+    setGuessInput('');
+    setLastPoints(null);
   }
 
   function handleRestart() {
-    setRound(0)
-    setGuessInput('')
-    setLastPoints(null)
-    setTotalScore(0)
+    setRound(0);
+    setGuessInput('');
+    setLastPoints(null);
+    setTotalScore(0);
   }
 
   if (isGameOver) {
@@ -159,7 +165,7 @@ function YearQuiz() {
           {t('quiz_play_again')}
         </SubmitButton>
       </ResultBox>
-    )
+    );
   }
 
   return (
@@ -175,7 +181,7 @@ function YearQuiz() {
             placeholder={t('quiz_guess_placeholder')}
             aria-label={t('quiz_guess_placeholder')}
             value={guessInput}
-            onChange={(event) => setGuessInput(event.target.value)}
+            onChange={event => setGuessInput(event.target.value)}
             autoFocus
           />
           <SubmitButton type="submit">{t('quiz_guess')}</SubmitButton>
@@ -190,39 +196,39 @@ function YearQuiz() {
         </ResultBox>
       )}
     </>
-  )
+  );
 }
 
 function PictureQuiz() {
-  const t = useT()
-  const { question, loading, loadNextQuestion } = usePictureQuizQuestion()
-  const [round, setRound] = useState(0)
-  const [totalScore, setTotalScore] = useState(0)
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
+  const t = useT();
+  const { question, loading, loadNextQuestion } = usePictureQuizQuestion();
+  const [round, setRound] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
-  const isGameOver = round >= PICTURE_QUIZ_ROUNDS
+  const isGameOver = round >= PICTURE_QUIZ_ROUNDS;
 
   function handleAnswer(option: string) {
     if (selectedAnswer || !question) {
-      return
+      return;
     }
-    setSelectedAnswer(option)
+    setSelectedAnswer(option);
     if (option === question.correctAnswer) {
-      setTotalScore(totalScore + POINTS_PER_CORRECT_PICTURE)
+      setTotalScore(totalScore + POINTS_PER_CORRECT_PICTURE);
     }
   }
 
   function handleNextRound() {
-    setRound(round + 1)
-    setSelectedAnswer(null)
-    loadNextQuestion()
+    setRound(round + 1);
+    setSelectedAnswer(null);
+    loadNextQuestion();
   }
 
   function handleRestart() {
-    setRound(0)
-    setTotalScore(0)
-    setSelectedAnswer(null)
-    loadNextQuestion()
+    setRound(0);
+    setTotalScore(0);
+    setSelectedAnswer(null);
+    loadNextQuestion();
   }
 
   if (isGameOver) {
@@ -234,7 +240,7 @@ function PictureQuiz() {
           {t('quiz_play_again')}
         </SubmitButton>
       </ResultBox>
-    )
+    );
   }
 
   return (
@@ -247,23 +253,25 @@ function PictureQuiz() {
         <p>{t('quiz_loading_image')}</p>
       ) : (
         <>
-          {question.imageUrl && <PersonImage src={question.imageUrl} alt={t('quiz_portrait_alt')} />}
+          {question.imageUrl && (
+            <PersonImage src={question.imageUrl} alt={t('quiz_portrait_alt')} />
+          )}
 
           <OptionsGrid>
-            {question.options.map((option) => {
+            {question.options.map(option => {
               const state = !selectedAnswer
                 ? undefined
                 : option === question.correctAnswer
                   ? 'correct'
                   : option === selectedAnswer
                     ? 'wrong'
-                    : undefined
+                    : undefined;
 
               return (
                 <OptionButton key={option} $state={state} onClick={() => handleAnswer(option)}>
                   {option}
                 </OptionButton>
-              )
+              );
             })}
           </OptionsGrid>
 
@@ -282,27 +290,37 @@ function PictureQuiz() {
         </>
       )}
     </>
-  )
+  );
 }
 
 export function Quiz() {
-  const t = useT()
-  const [mode, setMode] = useState<'year' | 'picture'>('year')
+  const t = useT();
+  const [mode, setMode] = useState<'year' | 'picture'>('year');
 
   return (
     <section>
       <h1>{t('quiz_title')}</h1>
 
       <ModeSelector role="group" aria-label={t('quiz_title')}>
-        <ModeButton type="button" $active={mode === 'year'} aria-pressed={mode === 'year'} onClick={() => setMode('year')}>
+        <ModeButton
+          type="button"
+          $active={mode === 'year'}
+          aria-pressed={mode === 'year'}
+          onClick={() => setMode('year')}
+        >
           {t('quiz_mode_year')}
         </ModeButton>
-        <ModeButton type="button" $active={mode === 'picture'} aria-pressed={mode === 'picture'} onClick={() => setMode('picture')}>
+        <ModeButton
+          type="button"
+          $active={mode === 'picture'}
+          aria-pressed={mode === 'picture'}
+          onClick={() => setMode('picture')}
+        >
           {t('quiz_mode_person')}
         </ModeButton>
       </ModeSelector>
 
       {mode === 'year' ? <YearQuiz key="year" /> : <PictureQuiz key="picture" />}
     </section>
-  )
+  );
 }

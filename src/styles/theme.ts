@@ -1,35 +1,35 @@
-export type ThemeMode = 'light' | 'dark' | 'retro'
+export type ThemeMode = 'light' | 'dark' | 'retro';
 
 export interface AppTheme {
-  mode: ThemeMode
+  mode: ThemeMode;
   colors: {
-    background: string
-    surface: string
-    text: string
-    textMuted: string
-    primary: string
-    primaryText: string
-    border: string
-    accent: string
-  }
+    background: string;
+    surface: string;
+    text: string;
+    textMuted: string;
+    primary: string;
+    primaryText: string;
+    border: string;
+    accent: string;
+  };
   fonts: {
-    heading: string
-    body: string
-  }
-  spacing: (factor: number) => string
+    heading: string;
+    body: string;
+  };
+  spacing: (factor: number) => string;
   radii: {
-    sm: string
-    md: string
-    lg: string
-  }
+    sm: string;
+    md: string;
+    lg: string;
+  };
 }
 
-const spacing = (factor: number) => `${factor * 0.25}rem`
+const spacing = (factor: number) => `${factor * 0.25}rem`;
 
 const fonts = {
   heading: "'Playfair Display', Georgia, serif",
   body: "'Inter', system-ui, sans-serif",
-}
+};
 
 export const lightTheme: AppTheme = {
   mode: 'light',
@@ -46,7 +46,7 @@ export const lightTheme: AppTheme = {
   fonts,
   spacing,
   radii: { sm: '4px', md: '8px', lg: '16px' },
-}
+};
 
 export const darkTheme: AppTheme = {
   mode: 'dark',
@@ -63,7 +63,7 @@ export const darkTheme: AppTheme = {
   fonts,
   spacing,
   radii: { sm: '4px', md: '8px', lg: '16px' },
-}
+};
 
 export const retroTheme: AppTheme = {
   mode: 'retro',
@@ -80,10 +80,10 @@ export const retroTheme: AppTheme = {
   fonts,
   spacing,
   radii: { sm: '4px', md: '8px', lg: '16px' },
-}
+};
 
 export const themes: Record<ThemeMode, AppTheme> = {
   light: lightTheme,
   dark: darkTheme,
   retro: retroTheme,
-}
+};

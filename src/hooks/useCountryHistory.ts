@@ -1,70 +1,70 @@
-import { useEffect, useState } from 'react'
-import { reverseGeocodeCountry } from '../services/geocoding'
-import { fetchWikiSummary } from '../services/wikipedia'
+import { useEffect, useState } from 'react';
+import { reverseGeocodeCountry } from '../services/geocoding';
+import { fetchWikiSummary } from '../services/wikipedia';
 
 interface CountryHistoryPoint {
-  lat: number
-  lng: number
+  lat: number;
+  lng: number;
 }
 
 interface UseCountryHistoryResult {
-  country: string | null
-  summary: string | null
-  loading: boolean
-  error: boolean
+  country: string | null;
+  summary: string | null;
+  loading: boolean;
+  error: boolean;
 }
 
 export function useCountryHistory(point: CountryHistoryPoint | null): UseCountryHistoryResult {
-  const [country, setCountry] = useState<string | null>(null)
-  const [summary, setSummary] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(false)
+  const [country, setCountry] = useState<string | null>(null);
+  const [summary, setSummary] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (!point) {
-      setCountry(null)
-      setSummary(null)
-      setError(false)
-      return
+      setCountry(null);
+      setSummary(null);
+      setError(false);
+      return;
     }
 
-    let cancelled = false
-    setLoading(true)
-    setError(false)
-    setCountry(null)
-    setSummary(null)
+    let cancelled = false;
+    setLoading(true);
+    setError(false);
+    setCountry(null);
+    setSummary(null);
 
     reverseGeocodeCountry(point.lat, point.lng)
-      .then((countryName) => {
-        if (cancelled) return null
+      .then(countryName => {
+        if (cancelled) return null;
         if (!countryName) {
-          throw new Error('Intet land fundet for dette punkt')
+          throw new Error('Intet land fundet for dette punkt');
         }
-        setCountry(countryName)
+        setCountry(countryName);
         return fetchWikiSummary(`History of ${countryName}`, 'en').catch(() =>
-          fetchWikiSummary(countryName, 'en'),
-        )
+          fetchWikiSummary(countryName, 'en')
+        );
       })
-      .then((wikiSummary) => {
+      .then(wikiSummary => {
         if (!cancelled && wikiSummary) {
-          setSummary(wikiSummary.extract)
+          setSummary(wikiSummary.extract);
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setError(true)
+          setError(true);
         }
       })
       .finally(() => {
         if (!cancelled) {
-          setLoading(false)
+          setLoading(false);
         }
-      })
+      });
 
     return () => {
-      cancelled = true
-    }
-  }, [point?.lat, point?.lng])
+      cancelled = true;
+    };
+  }, [point?.lat, point?.lng]);
 
-  return { country, summary, loading, error }
+  return { country, summary, loading, error };
 }

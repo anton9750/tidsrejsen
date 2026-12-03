@@ -45,11 +45,11 @@ Login kører via Supabase Auth med Google som udbyder. Appen kører uden login, 
 ### 1. Google Cloud: OAuth-klient
 
 1. Opret et projekt på https://console.cloud.google.com.
-2. Gå til **APIs & Services -> OAuth consent screen**. Vælg *External*, udfyld app-navn og supportmail,
+2. Gå til **APIs & Services -> OAuth consent screen**. Vælg _External_, udfyld app-navn og supportmail,
    og tilføj scopes `openid`, `.../auth/userinfo.email` og `.../auth/userinfo.profile`.
-   Mens appen er i *Testing*, skal dine testbrugere tilføjes under *Test users*.
+   Mens appen er i _Testing_, skal dine testbrugere tilføjes under _Test users_.
 3. Gå til **APIs & Services -> Credentials -> Create credentials -> OAuth client ID**.
-   Vælg *Web application*. Under **Authorized redirect URIs** indsættes den callback-URL, Supabase viser under
+   Vælg _Web application_. Under **Authorized redirect URIs** indsættes den callback-URL, Supabase viser under
    Google-udbyderen (se trin 2). Det er `https://<projekt-ref>.supabase.co/auth/v1/callback`.
 4. Kopiér **Client ID** og **Client secret**.
 
@@ -65,7 +65,7 @@ Login kører via Supabase Auth med Google som udbyder. Appen kører uden login, 
 ### 3. Lokalt og i CI
 
 1. Kopiér `.env.example` til `.env.local` og udfyld `VITE_SUPABASE_URL` og `VITE_SUPABASE_ANON_KEY`
-   (Supabase: **Project Settings -> API**). Brug kun *anon*-nøglen i appen, aldrig *service_role*.
+   (Supabase: **Project Settings -> API**). Brug kun _anon_-nøglen i appen, aldrig _service_role_.
 2. Læg de samme to værdier som GitHub-secrets med navnene `VITE_SUPABASE_URL` og `VITE_SUPABASE_ANON_KEY`.
    Workflow'en sender dem ind under build.
 3. Start `npm run dev`, gå til **Log ind**, og klik **Fortsæt med Google**.
@@ -73,8 +73,8 @@ Login kører via Supabase Auth med Google som udbyder. Appen kører uden login, 
 ### Typiske fejl
 
 - **`redirect_uri_mismatch`** fra Google: callback-URL'en i Google Cloud matcher ikke Supabase-projektets URL.
-- **Bliver sendt til Site URL i stedet for den lokale adresse**: adressen mangler under *Redirect URLs* i Supabase.
-- **"Access blocked" / app ikke verificeret**: brugeren er ikke tilføjet som *Test user* mens appen er i Testing.
+- **Bliver sendt til Site URL i stedet for den lokale adresse**: adressen mangler under _Redirect URLs_ i Supabase.
+- **"Access blocked" / app ikke verificeret**: brugeren er ikke tilføjet som _Test user_ mens appen er i Testing.
 - **Login virker, men man er ikke logget ind efter redirect**: tjek at Supabase-værdierne er sat i den build, du tester.
 
 Login identificerer kun brugeren. Favoritter, ratings og samlinger gemmes stadig i browseren, og næste trin er at
@@ -107,15 +107,15 @@ scripts/test.mjs  bundler testfilerne med esbuild og kører node:test
 
 ## Datakilder
 
-| Kilde | Bruges til |
-|---|---|
-| Wikipedia (da og en) | tekst, billeder, søgeforslag, "historie nær mig" (geosearch) |
-| Wikimedia Commons | billedgalleri |
-| The Met Museum | museumsgenstande med billede |
-| Open Library | bøger og forsidebilleder |
-| REST Countries | landefakta og flag |
-| OpenStreetMap (Nominatim og tiles) | kort og land ved klik |
-| History API (muffinlabs) | "På denne dag", "I dag" og "På dato" |
+| Kilde                              | Bruges til                                                   |
+| ---------------------------------- | ------------------------------------------------------------ |
+| Wikipedia (da og en)               | tekst, billeder, søgeforslag, "historie nær mig" (geosearch) |
+| Wikimedia Commons                  | billedgalleri                                                |
+| The Met Museum                     | museumsgenstande med billede                                 |
+| Open Library                       | bøger og forsidebilleder                                     |
+| REST Countries                     | landefakta og flag                                           |
+| OpenStreetMap (Nominatim og tiles) | kort og land ved klik                                        |
+| History API (muffinlabs)           | "På denne dag", "I dag" og "På dato"                         |
 
 ## Kendte begrænsninger
 

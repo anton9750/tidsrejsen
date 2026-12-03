@@ -1,4 +1,4 @@
-import type { TranslationKey } from './da'
+import type { TranslationKey } from './da';
 
 /** Typed as a full record of TranslationKey, so the compiler flags any missing English string. */
 export const en: Record<TranslationKey, string> = {
@@ -18,7 +18,8 @@ export const en: Record<TranslationKey, string> = {
   lang_label: 'Language',
   footer_privacy: 'Privacy policy',
   footer_copyright: '© {year} Tidsrejsen',
-  cookie_text: 'We only use storage that the site needs in your browser, for theme, language, favourites and ratings. No marketing or tracking cookies are used.',
+  cookie_text:
+    'We only use storage that the site needs in your browser, for theme, language, favourites and ratings. No marketing or tracking cookies are used.',
   cookie_accept: 'Got it',
   cookie_privacy_link: 'Read the privacy policy',
 
@@ -29,7 +30,8 @@ export const en: Record<TranslationKey, string> = {
   not_found_title: 'Page not found',
   not_found_back: 'Go to the home page',
 
-  home_tagline: 'Explore history on a timeline and a map. Each page gathers text, images and facts from open sources such as Wikipedia, The Met Museum and Open Library.',
+  home_tagline:
+    'Explore history on a timeline and a map. Each page gathers text, images and facts from open sources such as Wikipedia, The Met Museum and Open Library.',
   home_start_timeline: 'Start on the timeline',
   home_explore_map: 'Explore the map',
   home_on_this_day: 'On this day',
@@ -70,7 +72,8 @@ export const en: Record<TranslationKey, string> = {
   history_english_note: 'Text from the History API is in English.',
 
   map_title: 'Map',
-  map_intro: 'Historical events on the map. Click a marker to read more, or click anywhere to see the history of that country.',
+  map_intro:
+    'Historical events on the map. Click a marker to read more, or click anywhere to see the history of that country.',
   map_history_loading: 'Loading history...',
   map_history_error: 'Could not find historical data for this place.',
   map_clicked: 'Clicked point',
@@ -122,7 +125,8 @@ export const en: Record<TranslationKey, string> = {
   search_nearby_intro: 'Find historical places and events within 10 km of your location.',
   search_nearby_button: 'Use my location',
   search_nearby_loading: 'Finding your location...',
-  search_nearby_error: 'We could not get your location. Check the browser permissions and try again.',
+  search_nearby_error:
+    'We could not get your location. Check the browser permissions and try again.',
   search_nearby_empty: 'No historical articles found within 10 km.',
   search_distance: '{km} km away',
 
@@ -183,6 +187,7 @@ export const en: Record<TranslationKey, string> = {
   login_google: 'Continue with Google',
   login_signed_in_as: 'Signed in as {email}',
   login_sign_out: 'Sign out',
-  login_not_configured: 'Login is not set up in this version. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (see the README).',
+  login_not_configured:
+    'Login is not set up in this version. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (see the README).',
   login_failed: 'Login failed. Please try again.',
-}
+};

@@ -103,4 +103,4 @@ export const HISTORICAL_FIGURES: string[] = [
   'Fyodor Dostoevsky',
   'Victor Hugo',
   'Homer',
-]
+];

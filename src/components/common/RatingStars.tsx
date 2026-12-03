@@ -1,13 +1,13 @@
-import styled from 'styled-components'
-import { useT } from '../../hooks/useT'
-import { MAX_RATING, MIN_RATING } from '../../context/userDataReducer'
+import styled from 'styled-components';
+import { useT } from '../../hooks/useT';
+import { MAX_RATING, MIN_RATING } from '../../context/userDataReducer';
 
 const Wrap = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing(2)};
-`
+`;
 
 const Star = styled.button<{ $filled: boolean }>`
   border: none;
@@ -22,7 +22,7 @@ const Star = styled.button<{ $filled: boolean }>`
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 2px;
   }
-`
+`;
 
 const ClearButton = styled.button`
   border: none;
@@ -32,20 +32,23 @@ const ClearButton = styled.button`
   cursor: pointer;
   font: inherit;
   font-size: 0.85rem;
-`
+`;
 
 interface RatingStarsProps {
-  value: number | undefined
-  onRate: (value: number | null) => void
+  value: number | undefined;
+  onRate: (value: number | null) => void;
 }
 
 export function RatingStars({ value, onRate }: RatingStarsProps) {
-  const t = useT()
-  const stars = Array.from({ length: MAX_RATING - MIN_RATING + 1 }, (_, index) => index + MIN_RATING)
+  const t = useT();
+  const stars = Array.from(
+    { length: MAX_RATING - MIN_RATING + 1 },
+    (_, index) => index + MIN_RATING
+  );
 
   return (
     <Wrap role="group" aria-label={t('rating_title')}>
-      {stars.map((star) => (
+      {stars.map(star => (
         <Star
           key={star}
           type="button"
@@ -63,5 +66,5 @@ export function RatingStars({ value, onRate }: RatingStarsProps) {
         </ClearButton>
       )}
     </Wrap>
-  )
+  );
 }

@@ -1,9 +1,14 @@
-import styled from 'styled-components'
-import { Link } from 'react-router-dom'
-import { useT } from '../../hooks/useT'
+// Importerer styled-components til styling
+import styled from 'styled-components';
+// Importerer Link til navigation
+import { Link } from 'react-router-dom';
+// Importerer oversættelses-hook
+import { useT } from '../../hooks/useT';
 
-const CURRENT_YEAR = new Date().getFullYear()
+// Aktuelt år til copyright
+const CURRENT_YEAR = new Date().getFullYear();
 
+// Styled footer-komponent
 const FooterEl = styled.footer`
   margin-top: auto;
   padding: ${({ theme }) => theme.spacing(6)};
@@ -16,16 +21,19 @@ const FooterEl = styled.footer`
   align-items: center;
   justify-content: space-between;
   font-size: 0.875rem;
-`
+`;
 
+// Footer-komponent med copyright og privatlivspolitik link
 export function Footer() {
-  const t = useT()
+  const t = useT();
   return (
     <FooterEl>
+      {/* Copyright med årstal */}
       <span>{t('footer_copyright', { year: CURRENT_YEAR })}</span>
+      {/* Link til privatlivspolitik */}
       <nav>
         <Link to="/privatliv">{t('footer_privacy')}</Link>
       </nav>
     </FooterEl>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import type { Topic } from '../types/content'
-import type { TranslationKey } from '../locales/da'
+import type { Topic } from '../types/content';
+import type { TranslationKey } from '../locales/da';
 
 export const TOPIC_LABEL_KEYS: Record<Topic, TranslationKey> = {
   politik: 'topic_politik',
@@ -7,4 +7,4 @@ export const TOPIC_LABEL_KEYS: Record<Topic, TranslationKey> = {
   videnskab: 'topic_videnskab',
   opdagelse: 'topic_opdagelse',
   kultur: 'topic_kultur',
-}
+};

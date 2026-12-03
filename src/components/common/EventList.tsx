@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
-import styled from 'styled-components'
-import type { HistoryEvent } from '../../types/history'
-import { useWikiThumbnail } from '../../hooks/useWikiThumbnail'
-import { eventPath } from '../../utils/links'
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+import type { HistoryEvent } from '../../types/history';
+import { useWikiThumbnail } from '../../hooks/useWikiThumbnail';
+import { eventPath } from '../../utils/links';
 
 const List = styled.ul`
   list-style: none;
@@ -11,7 +11,7 @@ const List = styled.ul`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing(6)};
-`
+`;
 
 const Item = styled.li`
   display: flex;
@@ -25,7 +25,7 @@ const Item = styled.li`
   @media (max-width: 640px) {
     flex-direction: column;
   }
-`
+`;
 
 const Thumbnail = styled.div<{ $src?: string }>`
   flex: 0 0 240px;
@@ -39,38 +39,38 @@ const Thumbnail = styled.div<{ $src?: string }>`
     width: 100%;
     height: 200px;
   }
-`
+`;
 
 const Content = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: ${({ theme }) => theme.spacing(3)};
-`
+`;
 
 const Year = styled.span`
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: 1.75rem;
   font-weight: 700;
   color: ${({ theme }) => theme.colors.accent};
-`
+`;
 
 const Text = styled.p`
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.7;
   color: ${({ theme }) => theme.colors.text};
-`
+`;
 
 function stripYearPrefix(text: string, year: string) {
-  return text.replace(new RegExp(`^${year}\\s*[-–]\\s*`), '')
+  return text.replace(new RegExp(`^${year}\\s*[-–]\\s*`), '');
 }
 
 /** History API events. Their links point to English Wikipedia, so the detail page loads English. */
 function EventCard({ event }: { event: HistoryEvent }) {
-  const linkTitle = event.links[0]?.title ?? null
-  const { thumbnailUrl } = useWikiThumbnail(linkTitle, 'en')
-  const text = stripYearPrefix(event.text, event.year)
+  const linkTitle = event.links[0]?.title ?? null;
+  const { thumbnailUrl } = useWikiThumbnail(linkTitle, 'en');
+  const text = stripYearPrefix(event.text, event.year);
 
   return (
     <Item>
@@ -86,12 +86,12 @@ function EventCard({ event }: { event: HistoryEvent }) {
         )}
       </Content>
     </Item>
-  )
+  );
 }
 
 export function EventList({ events }: { events: HistoryEvent[] }) {
   if (events.length === 0) {
-    return null
+    return null;
   }
 
   return (
@@ -100,5 +100,5 @@ export function EventList({ events }: { events: HistoryEvent[] }) {
         <EventCard key={`${event.year}-${index}`} event={event} />
       ))}
     </List>
-  )
+  );
 }

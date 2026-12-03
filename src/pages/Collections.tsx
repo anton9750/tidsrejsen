@@ -1,11 +1,11 @@
-import { useState, type FormEvent } from 'react'
-import styled from 'styled-components'
-import { Link } from 'react-router-dom'
-import { useT } from '../hooks/useT'
-import { useUserData } from '../hooks/useUserData'
-import { itemKey, type Collection } from '../context/userDataReducer'
-import { formatYear } from '../utils/format'
-import { itemPath } from '../utils/links'
+import { useState, type FormEvent } from 'react';
+import styled from 'styled-components';
+import { Link } from 'react-router-dom';
+import { useT } from '../hooks/useT';
+import { useUserData } from '../hooks/useUserData';
+import { itemKey, type Collection } from '../context/userDataReducer';
+import { formatYear } from '../utils/format';
+import { itemPath } from '../utils/links';
 
 const Card = styled.article`
   display: flex;
@@ -15,7 +15,7 @@ const Card = styled.article`
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.lg};
-`
+`;
 
 const CardHeader = styled.div`
   display: flex;
@@ -23,23 +23,23 @@ const CardHeader = styled.div`
   align-items: baseline;
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing(3)};
-`
+`;
 
 const Count = styled.span`
   font-size: 0.85rem;
   color: ${({ theme }) => theme.colors.textMuted};
-`
+`;
 
 const Description = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.colors.textMuted};
-`
+`;
 
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing(2)};
-`
+`;
 
 const Form = styled.form`
   display: flex;
@@ -69,7 +69,7 @@ const Form = styled.form`
     min-height: 72px;
     resize: vertical;
   }
-`
+`;
 
 const Button = styled.button<{ $danger?: boolean }>`
   padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
@@ -79,7 +79,7 @@ const Button = styled.button<{ $danger?: boolean }>`
   color: ${({ theme, $danger }) => ($danger ? theme.colors.primaryText : theme.colors.text)};
   font: inherit;
   cursor: pointer;
-`
+`;
 
 const PrimaryButton = styled(Button)`
   background: ${({ theme }) => theme.colors.primary};
@@ -88,7 +88,7 @@ const PrimaryButton = styled(Button)`
   font-weight: 600;
   align-self: flex-start;
   padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(6)};
-`
+`;
 
 const ItemList = styled.ul`
   list-style: none;
@@ -97,7 +97,7 @@ const ItemList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing(2)};
-`
+`;
 
 const ItemRow = styled.li`
   display: flex;
@@ -108,36 +108,36 @@ const ItemRow = styled.li`
   padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
   background: ${({ theme }) => theme.colors.background};
   border-radius: ${({ theme }) => theme.radii.sm};
-`
+`;
 
 const ErrorText = styled.p`
   color: ${({ theme }) => theme.colors.accent};
   margin: 0;
-`
+`;
 
 function CollectionCard({ collection }: { collection: Collection }) {
-  const t = useT()
-  const { updateCollection, deleteCollection, removeFromCollection } = useUserData()
-  const [editing, setEditing] = useState(false)
-  const [name, setName] = useState(collection.name)
-  const [description, setDescription] = useState(collection.description)
+  const t = useT();
+  const { updateCollection, deleteCollection, removeFromCollection } = useUserData();
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(collection.name);
+  const [description, setDescription] = useState(collection.description);
 
   function startEditing() {
-    setName(collection.name)
-    setDescription(collection.description)
-    setEditing(true)
+    setName(collection.name);
+    setDescription(collection.description);
+    setEditing(true);
   }
 
   function save(event: FormEvent) {
-    event.preventDefault()
-    if (!name.trim()) return
-    updateCollection(collection.id, name, description)
-    setEditing(false)
+    event.preventDefault();
+    if (!name.trim()) return;
+    updateCollection(collection.id, name, description);
+    setEditing(false);
   }
 
   function remove() {
     if (window.confirm(t('collections_delete_confirm', { name: collection.name }))) {
-      deleteCollection(collection.id)
+      deleteCollection(collection.id);
     }
   }
 
@@ -147,11 +147,11 @@ function CollectionCard({ collection }: { collection: Collection }) {
         <Form onSubmit={save}>
           <label>
             {t('collections_name')}
-            <input value={name} onChange={(event) => setName(event.target.value)} required />
+            <input value={name} onChange={event => setName(event.target.value)} required />
           </label>
           <label>
             {t('collections_description')}
-            <textarea value={description} onChange={(event) => setDescription(event.target.value)} />
+            <textarea value={description} onChange={event => setDescription(event.target.value)} />
           </label>
           <Actions>
             <PrimaryButton type="submit">{t('collections_save')}</PrimaryButton>
@@ -182,13 +182,16 @@ function CollectionCard({ collection }: { collection: Collection }) {
         <p>{t('collections_items_empty')}</p>
       ) : (
         <ItemList>
-          {collection.items.map((item) => (
+          {collection.items.map(item => (
             <ItemRow key={itemKey(item)}>
               <Link to={itemPath(item)}>
                 {item.displayTitle}
                 {item.year !== undefined ? ` (${formatYear(item.year, t)})` : ''}
               </Link>
-              <Button type="button" onClick={() => removeFromCollection(collection.id, itemKey(item))}>
+              <Button
+                type="button"
+                onClick={() => removeFromCollection(collection.id, itemKey(item))}
+              >
                 {t('collections_remove_item')}
               </Button>
             </ItemRow>
@@ -196,26 +199,26 @@ function CollectionCard({ collection }: { collection: Collection }) {
         </ItemList>
       )}
     </Card>
-  )
+  );
 }
 
 export function Collections() {
-  const t = useT()
-  const { state, createCollection } = useUserData()
-  const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const t = useT();
+  const { state, createCollection } = useUserData();
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   function handleCreate(event: FormEvent) {
-    event.preventDefault()
+    event.preventDefault();
     if (!name.trim()) {
-      setError(t('collections_name_required'))
-      return
+      setError(t('collections_name_required'));
+      return;
     }
-    createCollection(name, description)
-    setName('')
-    setDescription('')
-    setError(null)
+    createCollection(name, description);
+    setName('');
+    setDescription('');
+    setError(null);
   }
 
   return (
@@ -227,11 +230,11 @@ export function Collections() {
       <Form onSubmit={handleCreate} noValidate>
         <label>
           {t('collections_name')}
-          <input value={name} onChange={(event) => setName(event.target.value)} />
+          <input value={name} onChange={event => setName(event.target.value)} />
         </label>
         <label>
           {t('collections_description')}
-          <textarea value={description} onChange={(event) => setDescription(event.target.value)} />
+          <textarea value={description} onChange={event => setDescription(event.target.value)} />
         </label>
         {error && <ErrorText role="alert">{error}</ErrorText>}
         <PrimaryButton type="submit">{t('collections_create')}</PrimaryButton>
@@ -240,8 +243,10 @@ export function Collections() {
       {state.collections.length === 0 ? (
         <p>{t('collections_empty')}</p>
       ) : (
-        state.collections.map((collection) => <CollectionCard key={collection.id} collection={collection} />)
+        state.collections.map(collection => (
+          <CollectionCard key={collection.id} collection={collection} />
+        ))
       )}
     </section>
-  )
+  );
 }
